@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Haula Link — Get your free course roadmap</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#16213D;
+    --paper:#FAF6EF;
+    --amber:#FF8C42;
+    --sage:#7C9885;
+    --slate:#4A5560;
+    --white:#FFFFFF;
+    --line: rgba(22,33,61,0.12);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{ background:var(--paper); color:var(--ink); font-family:'Inter', sans-serif; line-height:1.5; -webkit-font-smoothing:antialiased; }
+  @media (prefers-reduced-motion: reduce){ *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important;} }
+  a{ color:inherit; }
+  h1,h2,h3{ font-family:'Fraunces', serif; font-weight:600; letter-spacing:-0.01em; }
+  .mono{ font-family:'IBM Plex Mono', monospace; letter-spacing:0.04em; text-transform:uppercase; font-size:0.72rem; }
+  .wrap{ max-width:1120px; margin:0 auto; padding:0 24px; }
+
+  header{ display:flex; align-items:center; justify-content:space-between; padding:28px 24px; max-width:1120px; margin:0 auto; }
+  .logo{ font-family:'Fraunces', serif; font-weight:600; font-size:1.3rem; display:flex; align-items:center; gap:8px; }
+  .logo-mark{ width:10px; height:10px; background:var(--amber); border-radius:2px; transform:rotate(45deg); }
+  .aff-badge{ color:var(--slate); font-size:0.85rem; }
+
+  /* HERO */
+  .hero{ padding:40px 24px 80px; max-width:1120px; margin:0 auto; display:grid; grid-template-columns:1.05fr 0.95fr; gap:56px; align-items:center; }
+  .eyebrow{ color:var(--sage); font-weight:600; margin-bottom:18px; display:inline-block; }
+  .hero h1{ font-size:clamp(2.3rem, 4vw, 3.4rem); line-height:1.05; margin-bottom:22px; }
+  .hero h1 em{ font-style:italic; color:var(--amber); }
+  .hero p.lead{ font-size:1.08rem; color:var(--slate); max-width:46ch; margin-bottom:28px; }
+  .trust-row{ display:flex; gap:22px; align-items:center; flex-wrap:wrap; color:var(--slate); font-size:0.88rem; }
+  .stars{ color:var(--amber); letter-spacing:2px; }
+
+  /* SIGNATURE VISUAL: scattered skills -> structured learning path */
+  .flow-visual{ position:relative; background:var(--ink); border-radius:18px; padding:28px; height:420px; overflow:hidden; }
+  .flow-visual .panel-label{ position:absolute; top:20px; font-family:'IBM Plex Mono', monospace; font-size:0.66rem; letter-spacing:0.08em; text-transform:uppercase; color:rgba(255,255,255,0.45); }
+  .panel-label.left{ left:24px; } .panel-label.right{ right:24px; }
+  .chaos-zone{ position:absolute; left:20px; top:52px; width:36%; height:320px; }
+  .order-zone{ position:absolute; right:20px; top:52px; width:52%; height:320px; display:flex; flex-direction:column; gap:10px; }
+  .order-col{ background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.1); border-radius:10px; padding:10px; flex:1; }
+  .order-col .col-title{ font-family:'IBM Plex Mono', monospace; font-size:0.6rem; text-transform:uppercase; letter-spacing:0.06em; color:var(--sage); margin-bottom:8px; display:block; }
+  .chip{ background:var(--white); color:var(--ink); font-size:0.72rem; font-weight:500; padding:7px 10px; border-radius:7px; position:absolute; width:120px; box-shadow:0 6px 16px rgba(0,0,0,0.25); opacity:0; animation: driftIn 8s ease-in-out infinite; }
+  @keyframes driftIn{
+    0%{ opacity:0; transform:translate(0,0) rotate(var(--r,0deg)); }
+    8%{ opacity:1; }
+    45%{ opacity:1; transform:translate(0,0) rotate(var(--r,0deg)); }
+    62%{ opacity:0.4; transform:translate(var(--tx,180px), var(--ty,0px)) rotate(0deg); }
+    70%{ opacity:0; transform:translate(var(--tx,180px), var(--ty,0px)) rotate(0deg); }
+    100%{ opacity:0; }
+  }
+  .arrow-hint{ position:absolute; left:37%; top:50%; transform:translateY(-50%); color:rgba(255,255,255,0.3); font-size:1.4rem; }
+
+  /* FORM CARD */
+  .capture-card{ background:var(--white); border:1px solid var(--line); border-radius:16px; padding:32px; max-width:480px; margin:-40px auto 70px; box-shadow:0 20px 50px rgba(22,33,61,0.08); position:relative; z-index:2; }
+  .capture-card h2{ font-size:1.5rem; margin-bottom:8px; }
+  .capture-card p{ color:var(--slate); font-size:0.92rem; margin-bottom:22px; }
+  .field{ margin-bottom:14px; }
+  .field label{ display:block; font-size:0.8rem; font-weight:600; margin-bottom:6px; color:var(--ink); }
+  .field input{ width:100%; padding:12px 14px; border:1px solid var(--line); border-radius:9px; font-family:'Inter', sans-serif; font-size:0.95rem; background:var(--paper); outline-offset:2px; }
+  .field input:focus{ outline:2px solid var(--amber); border-color:var(--amber); }
+  .field small.err{ display:none; color:#C1462B; font-size:0.78rem; margin-top:5px; }
+  .field.invalid input{ border-color:#C1462B; }
+  .field.invalid small.err{ display:block; }
+  .submit-btn{ width:100%; padding:14px; background:var(--ink); color:var(--white); border:none; border-radius:9px; font-weight:600; font-size:0.98rem; cursor:pointer; transition:background 0.15s ease, transform 0.1s ease; font-family:'Inter', sans-serif; }
+  .submit-btn:hover{ background:#0f1830; }
+  .submit-btn:active{ transform:scale(0.99); }
+  .submit-btn:disabled{ opacity:0.6; cursor:default; }
+  .fine-print{ font-size:0.74rem; color:#8892A0; margin-top:12px; text-align:center; }
+  .success-state{ display:none; text-align:center; padding:20px 0; }
+  .success-state.show{ display:block; }
+  .capture-card.hide-form .capture-form{ display:none; }
+  .check{ width:48px; height:48px; border-radius:50%; background:var(--sage); color:var(--white); display:flex; align-items:center; justify-content:center; margin:0 auto 16px; font-size:1.4rem; }
+  .redirect-note{ font-size:0.84rem; color:var(--slate); margin-top:10px; }
+  .form-error{ display:none; background:#FBEAE5; color:#C1462B; font-size:0.82rem; padding:10px 12px; border-radius:8px; margin-bottom:14px; }
+  .form-error.show{ display:block; }
+
+  .proof-strip{ border-top:1px solid var(--line); border-bottom:1px solid var(--line); padding:24px; text-align:center; color:var(--slate); font-size:0.85rem; }
+  .proof-strip strong{ color:var(--ink); }
+
+  .benefits{ padding:70px 24px; max-width:1120px; margin:0 auto; }
+  .benefits h2{ font-size:1.9rem; max-width:22ch; margin-bottom:40px; }
+  .benefit-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:28px; }
+  .benefit-card .mono{ color:var(--sage); }
+  .benefit-card h3{ font-size:1.1rem; margin:10px 0 8px; font-weight:500; }
+  .benefit-card p{ color:var(--slate); font-size:0.92rem; }
+
+  footer{ padding:32px 24px; text-align:center; color:#8892A0; font-size:0.8rem; border-top:1px solid var(--line); }
+
+  @media (max-width: 880px){
+    .hero{ grid-template-columns:1fr; padding-bottom:20px; }
+    .flow-visual{ height:340px; order:-1; }
+    .capture-card{ margin:20px auto 50px; }
+    .benefit-grid{ grid-template-columns:1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo"><span class="logo-mark"></span>Haula Link</div>
+  <div class="aff-badge mono">Curated course picks</div>
+</header>
+
+<section class="hero">
+  <div>
+    <span class="eyebrow mono">Software &amp; digital marketing courses</span>
+    <h1>Stop bookmarking courses. Start finishing <em>one</em>.</h1>
+    <p class="lead">Haula Link curates the software and digital marketing courses actually worth your time — and hands you a roadmap so you know what to take first.</p>
+    <div class="trust-row">
+      <span class="stars">★★★★★</span>
+      <span>4.7 from 1,400+ learners</span>
+    </div>
+  </div>
+
+  <div class="flow-visual" aria-hidden="true">
+    <span class="panel-label left">Scattered skills</span>
+    <span class="panel-label right">Your learning path</span>
+    <div class="chaos-zone">
+      <div class="chip" style="left:0px; top:10px; --r:-6deg; --tx:210px; --ty:-30px; animation-delay:0s;">Python basics</div>
+      <div class="chip" style="left:20px; top:80px; --r:4deg; --tx:230px; --ty:60px; animation-delay:1.6s;">Facebook Ads</div>
+      <div class="chip" style="left:4px; top:160px; --r:-3deg; --tx:220px; --ty:-90px; animation-delay:3.2s;">SEO basics</div>
+      <div class="chip" style="left:14px; top:230px; --r:5deg; --tx:225px; --ty:30px; animation-delay:4.8s;">Figma design</div>
+    </div>
+    <div class="arrow-hint">→</div>
+    <div class="order-zone">
+      <div class="order-col"><span class="col-title">Foundations</span></div>
+      <div class="order-col"><span class="col-title">Hands-on projects</span></div>
+      <div class="order-col"><span class="col-title">Certified</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="capture-card" id="captureCard">
+    <div class="capture-form">
+      <h2>Get your free course roadmap</h2>
+      <p>Tell us where to send it — takes 20 seconds, no spam.</p>
+      <div class="form-error" id="formError">Something went wrong sending that. Please try again.</div>
+      <form id="leadForm" novalidate>
+        <div class="field" id="field-name">
+          <label for="name">Full name</label>
+          <input type="text" id="name" name="name" placeholder="Jordan Lee" autocomplete="name" required>
+          <small class="err">Enter your name.</small>
+        </div>
+        <div class="field" id="field-email">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="jordan@email.com" autocomplete="email" required>
+          <small class="err">Enter a valid email address.</small>
+        </div>
+        <div class="field" id="field-phone">
+          <label for="phone">Phone</label>
+          <input type="tel" id="phone" name="phone" placeholder="(555) 012-3456" autocomplete="tel" required>
+          <small class="err">Enter a valid phone number.</small>
+        </div>
+        <button type="submit" class="submit-btn" id="submitBtn">Send my free roadmap</button>
+        <p class="fine-print">By submitting, you agree to be contacted about course recommendations. Unsubscribe anytime.</p>
+      </form>
+    </div>
+    <div class="success-state" id="successState">
+      <div class="check">✓</div>
+      <h2>You're in.</h2>
+      <p>Check your inbox — your roadmap is on its way.</p>
+      <p class="redirect-note">Taking you to the course in <span id="countdown">3</span>…</p>
+    </div>
+  </div>
+</div>
+
+<div class="proof-strip">
+  Course picks reviewed against <strong>40+ hours</strong> of hands-on testing across software and marketing platforms
+</div>
+
+<section class="benefits">
+  <h2>Why a roadmap instead of just another course link</h2>
+  <div class="benefit-grid">
+    <div class="benefit-card">
+      <span class="mono">Order</span>
+      <h3>Know what to take first</h3>
+      <p>Courses are sequenced by what actually builds on what, so you're not learning ad platforms before you understand funnels.</p>
+    </div>
+    <div class="benefit-card">
+      <span class="mono">Filtered</span>
+      <h3>Only the courses worth finishing</h3>
+      <p>Every recommendation is checked for real project work and up-to-date material — not just a certificate at the end.</p>
+    </div>
+    <div class="benefit-card">
+      <span class="mono">Practical</span>
+      <h3>Built around real projects</h3>
+      <p>Each step in the roadmap points to a project you can point to later — not just a completed progress bar.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  This page is an independent affiliate promotion by Haula Link. Course names and platforms are trademarks of their respective owners.
+</footer>
+
+<script>
+  const form = document.getElementById('leadForm');
+  const card = document.getElementById('captureCard');
+  const success = document.getElementById('successState');
+  const formError = document.getElementById('formError');
+  const submitBtn = document.getElementById('submitBtn');
+
+  // ---- EDIT THESE TWO LINES ----
+  const AFFILIATE_LINK = "https://example.com/haula-link-course-affiliate-link";
+  const GAS_WEBHOOK_URL = "PASTE_YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE";
+  // -------------------------------
+
+  function validEmail(v){ return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }
+  function validPhone(v){ return /^[0-9+()\-.\s]{7,20}$/.test(v); }
+
+  form.addEventListener('submit', async function(e){
+    e.preventDefault();
+    formError.classList.remove('show');
+    let ok = true;
+
+    const name = document.getElementById('name');
+    const email = document.getElementById('email');
+    const phone = document.getElementById('phone');
+    const nameField = document.getElementById('field-name');
+    const emailField = document.getElementById('field-email');
+    const phoneField = document.getElementById('field-phone');
+
+    [nameField, emailField, phoneField].forEach(f => f.classList.remove('invalid'));
+
+    if(name.value.trim().length < 2){ nameField.classList.add('invalid'); ok = false; }
+    if(!validEmail(email.value.trim())){ emailField.classList.add('invalid'); ok = false; }
+    if(!validPhone(phone.value.trim())){ phoneField.classList.add('invalid'); ok = false; }
+    if(!ok) return;
+
+    const payload = { name: name.value.trim(), email: email.value.trim(), phone: phone.value.trim() };
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Sending…';
+
+    try{
+      if(GAS_WEBHOOK_URL && !GAS_WEBHOOK_URL.startsWith('PASTE_')){
+        // no-cors: Apps Script won't return readable CORS headers, so we
+        // fire the request and can't inspect the response — assume success
+        // if no network error was thrown.
+        await fetch(GAS_WEBHOOK_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain' },
+          body: JSON.stringify(payload)
+        });
+      } else {
+        console.log('GAS_WEBHOOK_URL not set yet. Lead captured locally:', payload);
+      }
+
+      card.classList.add('hide-form');
+      success.classList.add('show');
+
+      let count = 3;
+      const countdownEl = document.getElementById('countdown');
+      const timer = setInterval(() => {
+        count -= 1;
+        countdownEl.textContent = count;
+        if(count <= 0){
+          clearInterval(timer);
+          window.location.href = AFFILIATE_LINK;
+        }
+      }, 1000);
+
+    } catch(err){
+      formError.classList.add('show');
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Send my free roadmap';
+    }
+  });
+</script>
+
+</body>
+</html>
